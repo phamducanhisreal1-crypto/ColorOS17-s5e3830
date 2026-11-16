@@ -4,7 +4,7 @@
 # ====================================================================
 
 echo "===================================================================="
-echo "    ColorOS 17 Flagship Port Flasher for Samsung Galaxy M51"
+echo "    ColorOS 17 Flagship Port Flasher for Samsung Galaxy A12s"
 echo "===================================================================="
 echo ""
 echo "Ensure your device is connected in fastboot / fastbootd mode."

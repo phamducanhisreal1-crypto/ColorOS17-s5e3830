@@ -2,7 +2,7 @@
 set -e
 
 # ==============================================================================
-# Dynamic Super Builder & Flashable ZIP Packaging for Galaxy M51
+# Dynamic Super Builder & Flashable ZIP Packaging for Galaxy A12s
 # ==============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,10 +21,10 @@ echo "======================================================================"
 echo "[6/6] Generating Dynamic super.img and Assembling Flashable ZIP"
 echo "======================================================================"
 
-# Samsung Galaxy M51 Super Partition Spec (Matching UN1CA-SM7150 8GB dynamic partition table)
-SUPER_SIZE=8053063680
-GROUP_NAME="qti_dynamic_partitions"
-GROUP_SIZE=8048869376
+# Samsung Galaxy a12s Super Partition Spec (Matching UN1CA-s5e3830 repos 8GB dynamic partition table)
+SUPER_SIZE=11744051200
+GROUP_NAME="group_basic"
+GROUP_SIZE=11739856896
 
 LPMAKE_ARGS=(
     --metadata-size 65536
@@ -72,7 +72,7 @@ fi
 # Assemble Flashable ROM ZIP
 # ------------------------------------------------------------------------------
 TIMESTAMP=$(date +"%Y%m%d_%H%M")
-ZIP_NAME="ColorOS17_M51_SM7150_FlagshipPort_${TIMESTAMP}.zip"
+ZIP_NAME="ColorOS17_a12s_s5e3830_FlagshipPort_${TIMESTAMP}.zip"
 ZIP_TEMP="$ROOT_DIR/build/zip_temp"
 
 echo "[INFO] Assembling flashable ZIP structure in $ZIP_TEMP..."

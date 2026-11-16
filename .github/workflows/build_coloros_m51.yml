@@ -1,4 +1,4 @@
-name: Build ColorOS 17 for Galaxy M51
+name: Build ColorOS 17 for Galaxy A12s
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
         default: ""
         type: string
       base_url:
-        description: "Galaxy M51 Base Vendor: Direct URL or 'auto' to download official M51 stock firmware"
+        description: "Galaxy A12s Base Vendor: Direct URL or 'auto' to download official a12s stock firmware"
         required: true
         default: "auto"
         type: string
@@ -34,7 +34,7 @@ on:
 
 jobs:
   build-coloros:
-    name: Port & Build ColorOS 17 (Galaxy M51)
+    name: Port & Build ColorOS 17 (Galaxy A12s)
     runs-on: ubuntu-24.04
     timeout-minutes: 360
 
@@ -93,12 +93,12 @@ jobs:
             exit 1
           fi
 
-          # 2. Download Samsung Galaxy M51 Base Vendor Firmware
+          # 2. Download Samsung Galaxy A12s Base Vendor Firmware
           BASE_INPUT="${{ inputs.base_url }}"
           if [[ "$BASE_INPUT" == "auto" || "$BASE_INPUT" == "" ]]; then
-            echo "Fetching latest official Samsung Galaxy M51 (SM-M515F) base firmware via samloader..."
+            echo "Fetching latest official Samsung Galaxy A12s (SM-A127F) base firmware via samloader..."
             mkdir -p input/base/odin
-            ( cd input/base/odin && samloader download --model SM-M515F --region INS )
+            ( cd input/base/odin && samloader download --model SM-A127F --region XXV )
             FW_ZIP=$(find input/base/odin/ -type f -name "*.zip" | head -n 1)
             if [ -n "$FW_ZIP" ]; then
               echo "Extracting Samsung base package..."
@@ -106,7 +106,7 @@ jobs:
               rm -f "$FW_ZIP"
             fi
           elif [[ "$BASE_INPUT" =~ ^https?:// ]]; then
-            echo "Downloading M51 Base Vendor from URL: $BASE_INPUT"
+            echo "Downloading A12s Base Vendor from URL: $BASE_INPUT"
             aria2c -x 16 -s 16 -j 4 --continue=true --out="base_vendor.tar.xz" "$BASE_INPUT" -d input/base || \
             wget -c -O input/base/base_vendor.tar.xz "$BASE_INPUT"
           fi
@@ -125,11 +125,11 @@ jobs:
       - name: Upload Flashable ROM Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ColorOS17-M51-Flashable-ROM
+          name: ColorOS17-a12s-Flashable-ROM
           path: |
-            out/ColorOS17_M51_*.zip
-            out/ColorOS17_M51_*.md5
-            out/ColorOS17_M51_*.sha256
+            out/ColorOS17_a12s_*.zip
+            out/ColorOS17_a12s_*.md5
+            out/ColorOS17_a12s_*.sha256
           compression-level: 0
           retention-days: 7
 
@@ -137,7 +137,7 @@ jobs:
         if: ${{ inputs.upload_mirrors }}
         continue-on-error: true
         run: |
-          ROM_ZIP=$(find out/ -name "ColorOS17_M51_*.zip" | head -n 1)
+          ROM_ZIP=$(find out/ -name "ColorOS17_a12s_*.zip" | head -n 1)
           if [[ -n "$ROM_ZIP" && -f "$ROM_ZIP" ]]; then
             echo "=== Uploading $ROM_ZIP to PixelDrain ==="
             PD_RES=$(curl -s -F "file=@$ROM_ZIP" https://pixeldrain.com/api/file/ || true)

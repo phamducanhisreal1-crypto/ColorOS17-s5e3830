@@ -13,13 +13,13 @@ BASE_EXTRACT="$BUILD_DIR/base_extracted"
 WORK_DIR="$BUILD_DIR/workspace"
 OUT_IMAGES="$BUILD_DIR/out_images"
 MNT_DIR="$BUILD_DIR/mnt_tmp"
-DEVICE_DIR="$ROOT_DIR/device/samsung/m51"
+DEVICE_DIR="$ROOT_DIR/device/samsung/a12s"
 
 REPACK_TYPE="${REPACK_TYPE:-EROFS}"
 ENABLE_KSU="${ENABLE_KSU:-true}"
 
 echo "======================================================================"
-echo " Starting ColorOS 17 Flagship Port for Samsung Galaxy M51"
+echo " Starting ColorOS 17 Flagship Port for Samsung Galaxy A12s fork from M51"
 echo " Donor: OnePlus 13 (PJZ110 - Snapdragon 8 Elite Flagship Base)"
 echo " Repack Filesystem: $REPACK_TYPE | KernelSU: $ENABLE_KSU"
 echo "======================================================================"
@@ -51,9 +51,9 @@ else
 fi
 
 # ------------------------------------------------------------------------------
-# Step 2: Extract Base Vendor & Kernel for Galaxy M51
+# Step 2: Extract Base Vendor & Kernel for Galaxy A12s
 # ------------------------------------------------------------------------------
-echo "[2/6] Extracting Samsung Galaxy M51 Base Vendor & Kernel..."
+echo "[2/6] Extracting Samsung Galaxy A12s Base Vendor & Kernel..."
 AP_ARCHIVE=$(find "$ROOT_DIR/input/base" -type f -name "AP_*.tar*" | head -n 1)
 BASE_ARCHIVE=$(find "$ROOT_DIR/input/base" -type f \( -name "*.tar*" -o -name "*.zip" -o -name "*.img" \) | head -n 1)
 
@@ -232,7 +232,7 @@ fi
 # ------------------------------------------------------------------------------
 # Step 4: Apply Galaxy M51 Device Adaptations & Performance Tweaks
 # ------------------------------------------------------------------------------
-echo "[4/6] Applying Galaxy M51 Adaptations & Performance Engine..."
+echo "[4/6] Applying Galaxy A12s Adaptations & Performance Engine..."
 
 # 4.1 Device Properties & Identifiers
 SYSTEM_PROPS=()
@@ -273,11 +273,11 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$DEVICE_DIR/bloat_prune.list"
 
 # 4.3 Copy SELinux CIL Rules
-if [ -f "$DEVICE_DIR/sepolicy/m51.cil" ]; then
+if [ -f "$DEVICE_DIR/sepolicy/a12s.cil" ]; then
     echo " -> Injecting SELinux compatibility policy..."
     SEPOL_FILE=$(find "$SYSTEM_DIR" -name "plat_sepolicy.cil" 2>/dev/null | head -n 1)
     if [ -n "$SEPOL_FILE" ]; then
-        sudo bash -c "cat '$DEVICE_DIR/sepolicy/m51.cil' >> '$SEPOL_FILE'"
+        sudo bash -c "cat '$DEVICE_DIR/sepolicy/a12s.cil' >> '$SEPOL_FILE'"
     fi
 fi
 

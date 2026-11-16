@@ -1,6 +1,6 @@
 #!/sbin/sh
 # ==============================================================================
-# Dynamic Partition Installer for ColorOS 17 (Samsung Galaxy M51 / SM7150)
+# Dynamic Partition Installer for ColorOS 17 (Samsung Galaxy A12s / s5e3830)
 # ==============================================================================
 
 OUTFD=$2
@@ -21,7 +21,7 @@ find_block() {
 }
 
 ui_print "*****************************************************"
-ui_print "*   ColorOS 17 Flagship Port for Galaxy M51 (sm7150)  *"
+ui_print "*   ColorOS 17 Flagship Port for Galaxy A12s (s5e3830)  *"
 ui_print "*   Parallel Processing Animations & Zero-Lag Engine  *"
 ui_print "*****************************************************"
 

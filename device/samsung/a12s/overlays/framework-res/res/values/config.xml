@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Samsung Galaxy A12s (SM-A127F) 5000mAh Battery Profile -->
+    <integer name="config_criticalBatteryWarningLevel">5</integer>
+    <integer name="config_lowBatteryWarningLevel">15</integer>
+    <integer name="config_lowBatteryCloseWarningLevel">20</integer>
+
+    <!-- Centered waterdrop notch, 720x1600 (coordinates in px).
+    Approximate shape, tune width/height to taste. -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">
+        M 320,0
+        L 400,0
+        L 400,24
+        C 400,44 384,56 360,56
+        C 336,56 320,44 320,24
+        Z
+        @left
+    </string>
+
+    <!-- A12s has square display corners -->
+    <dimen name="rounded_corner_radius">0dp</dimen>
+    <dimen name="rounded_corner_radius_top">0dp</dimen>
+    <dimen name="rounded_corner_radius_bottom">0dp</dimen>
+
+    <!-- Status bar: the notch is only ~33dp tall at 270dpi, so the default fits -->
+    <dimen name="status_bar_height_portrait">24dp</dimen>
+    <dimen name="status_bar_height_landscape">24dp</dimen>
+
+    <!-- LCD panel: no Always-On Display -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
+    <bool name="config_displayBlanksAfterDoze">true</bool>
+
+    <!-- Side-mounted fingerprint sensor, no in-display sensor -->
+    <bool name="config_supportsInDisplayFingerprint">false</bool>
+</resources>

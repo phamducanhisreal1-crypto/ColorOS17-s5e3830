@@ -1,8 +1,8 @@
 @echo off
-title ColorOS 17 Flasher for Samsung Galaxy M51
+title ColorOS 17 Flasher for Samsung Galaxy A12s
 color 0B
 echo ====================================================================
-echo      ColorOS 17 Flagship Port Flasher for Samsung Galaxy M51
+echo      ColorOS 17 Flagship Port Flasher for Samsung Galaxy A12s
 echo ====================================================================
 echo.
 echo Make sure your phone is booted into Fastboot or FastbootD mode!

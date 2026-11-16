@@ -1,5 +1,5 @@
 # ==============================================================================
-# ColorOS 17 Flagship Performance & Boot Stability Tweaks for Galaxy M51 (SM7150)
+# ColorOS 17 Flagship Performance & Boot Stability Tweaks for Galaxy M51 Adapted to A12s (s5e3830)
 # Donor: OnePlus 13 (PJZ110 - Snapdragon 8 Elite Flagship Tier)
 # Tuned for maximum 60fps fluidity, Parallel Processing 2.0, full blurs, zero-lag
 # ==============================================================================
@@ -83,12 +83,12 @@ persist.sys.strict_op_enable=false
 ro.oplus.teesim.enable=0
 persist.sys.oplus.teesim=0
 
-# Fingerprint & Biometrics (M51 Side-Mounted Physical Capacitive Sensor)
+# Fingerprint & Biometrics (A12s using Side-Mounted Physical Capacitive Sensor)
 ro.oplus.display.fp.type=0
 persist.vendor.fingerprint.type=side
 persist.sys.fp.optical=false
 persist.sys.fp.side=true
-ro.hardware.fingerprint=m51
+ro.hardware.fingerprint=a12s
 ro.oplus.biometrics.fingerprint.sensor_type=side
 
 # ------------------------------------------------------------------------------

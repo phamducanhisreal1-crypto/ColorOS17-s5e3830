@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SystemUI status bar margins for Galaxy A12s (SM-A127F) centered waterdrop notch -->
+    <dimen name="status_bar_padding_start">12dp</dimen>
+    <dimen name="status_bar_padding_end">12dp</dimen>
+    <dimen name="status_bar_padding_top">0dp</dimen>
+    <dimen name="rounded_corner_content_padding">0dp</dimen>
+</resources>
