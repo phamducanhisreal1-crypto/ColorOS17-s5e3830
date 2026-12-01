@@ -32,7 +32,6 @@ on:
         default: true
         type: boolean
   
-jobs:
  jobs:
   build-coloros:
     name: Port & Build ColorOS 17 (Galaxy A12s)
