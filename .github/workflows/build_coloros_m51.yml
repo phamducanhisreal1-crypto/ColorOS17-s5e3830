@@ -1,20 +1,21 @@
+
 name: Build ColorOS 17 for Galaxy A12s
 
 on:
   workflow_dispatch:
     inputs:
       donor_url:
-        description: "ColorOS 17 Flagship Donor ROM URL (Direct download link to OnePlus 13 PJZ110 zip / payload.bin)"
+        description: "ColorOS 17 Flagship Donor ROM URL"
         required: true
         default: ""
         type: string
       base_url:
-        description: "Galaxy A12s Base Vendor: Direct URL or 'auto' to download official a12s stock firmware"
+        description: "Galaxy A12s Base Vendor URL or auto"
         required: true
         default: "auto"
         type: string
       repack_type:
-        description: "Filesystem Type for Repacked Partitions (EROFS or EXT4)"
+        description: "Filesystem Type (EROFS or EXT4)"
         required: true
         default: "EROFS"
         type: choice
@@ -22,17 +23,17 @@ on:
           - EROFS
           - EXT4
       enable_ksu:
-        description: "Integrate KernelSU / Next-KernelSU into Boot Image"
+        description: "Integrate KernelSU / Next-KernelSU"
         required: false
         default: true
         type: boolean
-     upload_mirrors:
-        description: "Upload ROM to Fast Mirrors (PixelDrain / Google Drive)"
+      upload_mirrors:
+        description: "Upload ROM to PixelDrain / Google Drive"
         required: false
         default: true
         type: boolean
-  
- jobs:
+
+jobs:
   build-coloros:
     name: Port & Build ColorOS 17 (Galaxy A12s)
     runs-on: ubuntu-24.04
