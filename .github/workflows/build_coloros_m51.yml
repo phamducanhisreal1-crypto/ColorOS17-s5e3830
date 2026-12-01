@@ -26,13 +26,14 @@ on:
         required: false
         default: true
         type: boolean
-      upload_mirrors:
-        description: "Upload ROM to Fast Mirrors (PixelDrain / GoFile)"
+     upload_mirrors:
+        description: "Upload ROM to Fast Mirrors (PixelDrain / Google Drive)"
         required: false
         default: true
         type: boolean
-
+  
 jobs:
+ jobs:
   build-coloros:
     name: Port & Build ColorOS 17 (Galaxy A12s)
     runs-on: ubuntu-24.04
@@ -44,6 +45,10 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Setup rclone
+        run: |
+          curl https://rclone.org/install.sh | sudo bash
+          
       - name: Maximize Build Space (Free ~65GB Disk)
         run: |
           echo "=== Initial Disk Space ==="
@@ -133,25 +138,61 @@ jobs:
           compression-level: 0
           retention-days: 7
 
-      - name: Upload ROM to Mirrors (PixelDrain & GoFile)
+      
+      
+      - name: Upload ROM to Mirrors (PixelDrain & Google Drive)
         if: ${{ inputs.upload_mirrors }}
         continue-on-error: true
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
         run: |
           ROM_ZIP=$(find out/ -name "ColorOS17_a12s_*.zip" | head -n 1)
-          if [[ -n "$ROM_ZIP" && -f "$ROM_ZIP" ]]; then
-            echo "=== Uploading $ROM_ZIP to PixelDrain ==="
-            PD_RES=$(curl -s -F "file=@$ROM_ZIP" https://pixeldrain.com/api/file/ || true)
-            PD_ID=$(echo "$PD_RES" | grep -oP '(?<="id":")[^"]+' || true)
-            if [ -n "$PD_ID" ]; then
-              echo "### 🚀 PixelDrain Mirror: https://pixeldrain.com/u/$PD_ID" >> $GITHUB_STEP_SUMMARY
-              echo "[SUCCESS] PixelDrain Link: https://pixeldrain.com/u/$PD_ID"
-            fi
 
-            echo "=== Uploading $ROM_ZIP to GoFile ==="
-            GF_RES=$(curl -s -F "file=@$ROM_ZIP" https://upload.gofile.io/uploadFile || true)
-            GF_PAGE=$(echo "$GF_RES" | grep -oP '(?<="downloadPage":")[^"]+' || true)
-            if [ -n "$GF_PAGE" ]; then
-              echo "### ⚡ GoFile Mirror: $GF_PAGE" >> $GITHUB_STEP_SUMMARY
-              echo "[SUCCESS] GoFile Link: $GF_PAGE"
-            fi
+          if [[ -z "$ROM_ZIP" || ! -f "$ROM_ZIP" ]]; then
+            echo "[ERROR] ROM ZIP not found"
+            exit 1
           fi
+
+          # PixelDrain
+          echo "=== Uploading to PixelDrain ==="
+          PD_RES=$(curl -sS -F "file=@$ROM_ZIP" \
+            https://pixeldrain.com/api/file/ || true)
+
+          PD_ID=$(echo "$PD_RES" | grep -oP '(?<="id":")[^"]+' || true)
+
+          if [ -n "$PD_ID" ]; then
+            echo "### PixelDrain: https://pixeldrain.com/u/$PD_ID" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          # Google Drive
+          echo "=== Configuring Google Drive ==="
+          mkdir -p ~/.config/rclone
+
+          cat > ~/.config/rclone/rclone.conf <<EOF
+          [gdrive]
+          type = drive
+          client_id = ${GDRIVE_CLIENT_ID}
+          client_secret = ${GDRIVE_CLIENT_SECRET}
+          scope = drive
+          token = ${GDRIVE_TOKEN}
+          EOF
+
+          echo "=== Uploading to Google Drive ==="
+
+          rclone copy "$ROM_ZIP" gdrive:ColorOS17-A12s \
+            --progress \
+            --stats 10s
+
+          ROM_NAME=$(basename "$ROM_ZIP")
+
+          DRIVE_LINK=$(rclone link "gdrive:ColorOS17-A12s/$ROM_NAME")
+
+          if [[ -z "$DRIVE_LINK" ]]; then
+            echo "[ERROR] Cannot generate Google Drive link"
+            exit 1
+          fi
+
+          echo "### Google Drive: $DRIVE_LINK" >> "$GITHUB_STEP_SUMMARY"
+          echo "[SUCCESS] Google Drive: $DRIVE_LINK"
