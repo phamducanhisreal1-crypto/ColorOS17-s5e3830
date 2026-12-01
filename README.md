@@ -13,26 +13,11 @@
   <a href="https://github.com/Arnav3078/ColorOS17-SM7150/discussions">🚀 Discussions</a>
   •
   <a href="https://t.me/SammyM51Mods">💬 Telegram</a>
-</p>
-
-# What is ColorOS for SM7150?
-ColorOS for SM7150 is a custom firmware port for Samsung Galaxy SM7150 devices (Galaxy M51 / Galaxy A71), designed to bring a smooth, refined and complete ColorOS experience without compromising on animations, blur effects, or performance.
-It is ported directly from OnePlus 13 (PJZ110) Qualcomm Snapdragon 8 Elite flagship firmware and integrates device-specific hardware adaptations for the Snapdragon 730/730G platform.
-
-The build system automatically downloads firmware components, extracts system and vendor images, applies device patches, and generates flashable dynamic partition zip packages.
-
-The goal is to deliver a fast, responsive and modern UX with full Gaussian blur, high-end parallel animations, and daily driver usability.
-
-Any form of contribution, suggestions, bug report or feature request for the project will be welcome.
-
-# Features
-### Core features:
-- Based on official OnePlus 13 (PJZ110) ColorOS 17 flagship firmware
-- EROFS powered dynamic partitions
-- Flagship Parallel Processing 2.0 animation engine & Tidal Engine
-- Native/live blur support (Control Center, folders, lockscreen)
-- Aqua Dynamics and Fluid Cloud status notifications
-- Luxury lockscreen depth effect & customizable AOD
+  This is just a shit i make i don't know can it run
+  
+</ ColorOS for SM127x?
+ColorOS for SM7150 is a custom firmware port for Samsung Galaxy SM127X devices
+It is ported directly from OnePlus 13 (PJZ110) (find x8 i think) flagship firmware 
 - 7000mAh battery profile and charging curve for Galaxy M51
 - Physical side-mounted capacitive fingerprint sensor support
 - AMOLED color profile & display cutout alignment
@@ -53,9 +38,3 @@ This project is licensed under the terms of the [GNU General Public License v3.0
 - [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
 - [lpmake](https://android.googlesource.com/platform/system/extras/), licensed under the [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
 - [payload-dumper-go](https://github.com/ssut/payload-dumper-go), licensed under the [Apache License 2.0](https://github.com/ssut/payload-dumper-go/blob/master/LICENSE)
-
-# Credits
-A special thanks goes to the following for their invaluable contributions in no particular order:
-- **[toraidl](https://github.com/toraidl)** for ColorOS porting research and tools
-- **OPPO & OnePlus** for ColorOS and OxygenOS
-- *All SM7150 developers, testers and contributors ❤️*
